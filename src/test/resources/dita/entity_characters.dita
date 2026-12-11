@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<topic xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+       ditaarch:DITAArchVersion="2.0"
+       specializations="@props/audience @props/deliveryTarget @props/otherprops @props/platform @props/product" id="entity-title" class="- topic/topic ">
+  <title class="- topic/title ">Entity&#8482; title</title>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Decimal a&#160;b, hexadecimal a&#160;b and a&#160;b, supplementary &#x1F600;.</p>
+    <p class="- topic/p ">Case &#xC9; and &#xE9;, &#x2021; and &#x2020;.</p>
+    <p class="- topic/p ">Unknown &amp;foo; and invalid &#xFFFD; and &#xFFFD;.</p>
+    <p class="- topic/p ">Inline <ph class="- topic/ph ">a&#160;b</ph>, <b class="+ topic/ph hi-d/b ">a&#160;b</b>, <xref class="- topic/xref " href="a.md" format="md">a&#160;b</xref>, and <codeph class="+ topic/ph pr-d/codeph ">a&amp;#160;b</codeph>.</p>
+    <ul class="- topic/ul ">
+      <li class="- topic/li ">Item a&#160;b</li>
+    </ul>
+    <table class="- topic/table ">
+      <tgroup class="- topic/tgroup " cols="1">
+        <colspec class="- topic/colspec " colname="col1"/>
+        <thead class="- topic/thead "><row class="- topic/row "><entry class="- topic/entry ">a&#160;b</entry></row></thead>
+        <tbody class="- topic/tbody "><row class="- topic/row "><entry class="- topic/entry ">a&#160;b</entry></row></tbody>
+      </tgroup>
+    </table>
+  </body>
+</topic>

@@ -175,15 +175,18 @@ public abstract class AbstractRenderer {
   }
 
   /**
-   * Map HTML entity to Unicode character.
+   * Write the character that a named or numeric HTML entity stands for. An unknown entity is written as it is.
    */
   private void render(final HtmlEntity node, final NodeRendererContext context, final SaxWriter html) {
-    final BasedSequence chars = node.getChars();
-    final String name = chars.subSequence(1, chars.length() - 1).toString().toLowerCase();
-    final String val = Entities.ENTITIES.getProperty(name);
-    if (val != null) {
-      html.characters(val);
-    }
+    final StringBuilder buf = new StringBuilder();
+    node.getChars().unescape().codePoints().map(c -> isXmlCharacter(c) ? c : 0xFFFD).forEach(buf::appendCodePoint);
+    html.characters(buf.toString());
+  }
+
+  private static boolean isXmlCharacter(final int c) {
+    return (
+      c == 0x9 || c == 0xA || c == 0xD || (c >= 0x20 && c <= 0xD7FF) || (c >= 0xE000 && c <= 0xFFFD) || c >= 0x10000
+    );
   }
 
   private void render(final HtmlInlineComment node, final NodeRendererContext context, final SaxWriter html) {

@@ -71,6 +71,7 @@ public class MarkdownReaderTest extends AbstractReaderTest {
       "conref.md",
       "dl.md",
       "entity.md",
+      "entity_characters.md",
       "escape.md",
       "footnote.md",
       "header.md",
